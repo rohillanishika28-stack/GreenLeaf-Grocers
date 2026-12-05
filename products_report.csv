@@ -1,0 +1,12 @@
+Product ID,Product Name,Category,Price,Stock Quantity,Reorder Level,Expiry Date
+1,Rice,Grains,60.0,98,20,2027-12-31
+2,Wheat Flour,Grains,45.0,80,15,2027-10-30
+3,Sugar,Essentials,45.0,90,20,2028-01-31
+4,Milk,Dairy,30.0,50,10,2026-12-05
+5,Bread,Bakery,40.0,40,10,2026-12-03
+6,Cooking Oil,Essentials,150.0,60,15,2027-08-31
+7,Tea,Beverages,120.0,70,10,2027-11-30
+8,Salt,Essentials,20.0,100,20,2028-05-31
+9,Biscuits,Snacks,25.0,75,15,2027-06-30
+10,Pasta,Snacks,50.0,65,15,2027-09-30
+11,Chocolate,Snacks,50.0,50,10,2027-12-31

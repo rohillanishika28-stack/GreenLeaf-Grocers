@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GreenLeaf Products</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f8e9;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        form {
+            text-align: center;
+            margin: 25px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            background-color: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        a {
+            color: #2e7d32;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>GreenLeaf Grocers - Product Inventory</h1>
+
+    <form method="GET" action="/products">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search product by name..."
+            value="{{ search }}"
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="/products">Show All Products</a>
+
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price (₹)</th>
+            <th>Available Stock</th>
+            <th>Reorder Level</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product['product_id'] }}</td>
+            <td>{{ product['product_name'] }}</td>
+            <td>{{ product['category'] }}</td>
+            <td>{{ product['price'] }}</td>
+            <td>{{ product['stock_quantity'] }}</td>
+            <td>{{ product['reorder_level'] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

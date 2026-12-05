@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slow-Moving Products - GreenLeaf</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f8e9;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            background-color: white;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2e7d32;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>GreenLeaf Grocers - Slow-Moving Products</h1>
+
+    <table>
+        <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Available Stock</th>
+            <th>Total Units Sold</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product['product_id'] }}</td>
+            <td>{{ product['product_name'] }}</td>
+            <td>{{ product['stock_quantity'] }}</td>
+            <td>{{ product['total_sold'] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No slow-moving products found!</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

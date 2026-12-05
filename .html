@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GreenLeaf Products</title>
+</head>
+
+<body style="font-family: Arial; background-color: #f1f8e9;">
+
+    <h1 style="color: green; text-align: center;">
+        GreenLeaf Grocers - Product Inventory
+    </h1>
+
+    <table border="1" cellpadding="10" cellspacing="0"
+           style="width: 100%; background-color: white;">
+
+        <tr style="background-color: lightgreen;">
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Reorder Level</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product['product_id'] }}</td>
+            <td>{{ product['product_name'] }}</td>
+            <td>{{ product['category'] }}</td>
+            <td>{{ product['price'] }}</td>
+            <td>{{ product['stock_quantity'] }}</td>
+            <td>{{ product['reorder_level'] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

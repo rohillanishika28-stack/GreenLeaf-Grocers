@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Billing - GreenLeaf</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f8e9;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2e7d32;
+        }
+
+        form {
+            background-color: white;
+            width: 350px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        select, input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px;
+        }
+
+        button {
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            background-color: white;
+            margin: 25px auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .total {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>GreenLeaf Grocers - Sales Billing</h1>
+
+    <form method="POST">
+
+        <label>Select Product</label>
+
+        <select name="product_id" required>
+            <option value="">Choose Product</option>
+
+            {% for product in products %}
+            <option value="{{ product['product_id'] }}">
+                {{ product['product_name'] }} - ₹{{ product['price'] }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br>
+
+        <label>Enter Quantity</label>
+
+        <input
+            type="number"
+            name="quantity"
+            placeholder="Enter quantity"
+            min="1"
+            required
+        >
+
+        <br>
+
+        <label>Discount (%)</label>
+
+        <input
+            type="number"
+            name="discount"
+            placeholder="Enter discount"
+            min="0"
+            max="100"
+            value="0"
+            required
+        >
+
+        <br>
+
+        <button type="submit">Generate Bill</button>
+
+    </form>
+
+    {% if message %}
+        <h3 class="error">{{ message }}</h3>
+    {% endif %}
+
+    {% if bill %}
+
+        <h2>GreenLeaf Grocers - Bill Receipt</h2>
+
+        <table>
+            <tr>
+                <th>Product</th>
+                <td>{{ bill.product_name }}</td>
+            </tr>
+
+            <tr>
+                <th>Quantity</th>
+                <td>{{ bill.quantity }}</td>
+            </tr>
+
+            <tr>
+                <th>Price</th>
+                <td>₹{{ "%.2f"|format(bill.price) }}</td>
+            </tr>
+
+            <tr>
+                <th>Subtotal</th>
+                <td>₹{{ "%.2f"|format(bill.subtotal) }}</td>
+            </tr>
+
+            <tr>
+                <th>Discount</th>
+                <td>₹{{ "%.2f"|format(bill.discount) }}</td>
+            </tr>
+
+            <tr>
+                <th>Final Amount</th>
+                <td class="total">
+                    ₹{{ "%.2f"|format(bill.total) }}
+                </td>
+            </tr>
+        </table>
+
+    {% endif %}
+
+</body>
+</html>

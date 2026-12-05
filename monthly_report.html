@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Sales Report - GreenLeaf</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f8e9;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            background-color: white;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #2e7d32;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>GreenLeaf Grocers - Monthly Sales Report</h1>
+
+    <table>
+        <tr>
+            <th>Month</th>
+            <th>Total Bills</th>
+            <th>Monthly Revenue (₹)</th>
+        </tr>
+
+        {% for report in reports %}
+        <tr>
+            <td>{{ report['sale_month'] }}</td>
+            <td>{{ report['total_bills'] }}</td>
+            <td>₹{{ "%.2f"|format(report['monthly_revenue'] or 0) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No monthly sales available!</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

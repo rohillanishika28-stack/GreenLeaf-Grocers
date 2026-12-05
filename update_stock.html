@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Stock - GreenLeaf</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f8e9;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2e7d32;
+        }
+
+        form {
+            background-color: white;
+            width: 350px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: #2e7d32;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        p {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Update Product Stock</h1>
+
+    <form method="POST">
+
+        <input
+            type="number"
+            name="product_id"
+            placeholder="Enter Product ID"
+            min="1"
+            required
+        >
+
+        <input
+            type="number"
+            name="stock_quantity"
+            placeholder="Enter New Stock Quantity"
+            min="0"
+            required
+        >
+
+        <button type="submit">Update Stock</button>
+
+        <p>{{ message }}</p>
+
+    </form>
+
+</body>
+</html>
